@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "@xyflow/react/dist/style.css";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean React Flow integration for both light and dark modes */
+.react-flow__attribution {
+  display: none !important;
+}
+
+.dark .react-flow__controls-button {
+  background-color: #0f172a;
+  border-bottom-color: #1e293b;
+  fill: #cbd5e1;
+}
+
+.dark .react-flow__controls-button:hover {
+  background-color: #1e293b;
+}
+
+.dark .react-flow__minimap {
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+}
